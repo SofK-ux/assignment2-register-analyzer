@@ -50,6 +50,13 @@ main:
     mov [rel res_elem2], rax
     mov rax, [rbx + 32]        ;fifth element
     mov [rel res_elem4], rax
+    ;3.
+    mov rax, 25   ;zero flag
+    sub rax, 25
+    mov ax, 3     ;carry flag + sign flag
+    sub ax, 5
+    mov al, 127   ;overflow flag
+    add al, 1
     
     xor rax, rax
     ret
