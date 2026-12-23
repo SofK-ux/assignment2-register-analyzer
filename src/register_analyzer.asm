@@ -5,11 +5,20 @@ value_c   dq 500
 byte_data db 0x3A
 word_data dw 0x1234
 
+numbers   dq 10, 20, 30, 40, 50
+
+section .bss
+res_indirect    resq 1
+res_indexed     resq 1
+res_elem1       resq 1
+res_elem2       resq 1
+res_elem4       resq 1
+
 section .text
 global main
 main:
     mov rbp, rsp
-    ;Part A. Task 1
+    ;1. Part A. Task 1
     mov rax, [value_a]
     mov rbx, [value_b]
     mov rcx, [value_c]
@@ -20,5 +29,27 @@ main:
     mov al, 0x55
     mov ax, 0x1122
     mov eax, 0xAABBCCDD
+    ;2. Part A.
+    mov rax, rbx     ;register addressing
+    mov rcx, 100     ;immediate addressing
+    mov rdx, 0x1234  ;immediate addressing
+    ;2. Part B.
+    mov rax, [numbers]         ;direct memory addressing
+    lea rbx, [numbers]         ;register indirect addressing
+    mov rax, [rbx]
+    mov [res_indirect], rax
+    lea rbx, [numbers]         ;based-indexed addressing
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [res_indexed], rax
+    lea rbx, [numbers]         ;base
+    mov rax, [rbx + 8]         ;second element
+    mov [res_elem1], rax
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8] ;third element
+    mov [rel res_elem2], rax
+    mov rax, [rbx + 32]        ;fifth element
+    mov [rel res_elem4], rax
+    
     xor rax, rax
     ret
