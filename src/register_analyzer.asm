@@ -7,12 +7,20 @@ word_data dw 0x1234
 
 numbers   dq 10, 20, 30, 40, 50
 
+bit_a     db 0x3C
+bit_b     db 0x0F
+
 section .bss
 res_indirect    resq 1
 res_indexed     resq 1
 res_elem1       resq 1
 res_elem2       resq 1
 res_elem4       resq 1
+
+res_and         resb 1
+res_or          resb 1
+res_xor         resb 1
+res_not         resb 1
 
 section .text
 global main
@@ -57,6 +65,19 @@ main:
     sub ax, 5
     mov al, 127   ;overflow flag
     add al, 1
+    ;4.
+    mov al, [bit_a] ;and
+    and al, [bit_b]
+    mov [res_and], al
+    mov al, [bit_a] ;or
+    or al, [bit_b]
+    mov [res_or], al
+    mov al, [bit_a] ;xor
+    xor al, [bit_b]
+    mov [res_xor], al
+    mov al, [bit_a] ;not
+    not al
+    mov [res_not], al
     
     xor rax, rax
     ret
